@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayan MMC</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f4f4f4; }
+        header, footer { background: #333; color: #fff; padding: 20px; text-align: center; }
+        nav a { color: #fff; margin: 0 15px; text-decoration: none; }
+        section { padding: 40px 20px; max-width: 1200px; margin: auto; background: #fff; margin-bottom: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h2 { margin-top: 0; color: #333; }
+        p { color: #555; }
+        form input, form textarea { display: block; margin: 10px 0; padding: 10px; width: 100%; max-width: 400px; border: 1px solid #ccc; border-radius: 5px; }
+        form button { padding: 10px 20px; cursor: pointer; background: #333; color: #fff; border: none; border-radius: 5px; }
+        .gallery img { width: 200px; margin: 10px; border-radius: 5px; }
+        #status-result { margin-top: 20px; font-weight: bold; color: #006600; }
+        @media (max-width: 600px) { .gallery img { width: 100%; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Ayan MMC "qizilquyu & beloçka"</h1>
+    <nav>
+        <a href="#about">About Us</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#file-status">File Status</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section id="about">
+    <h2>About Us</h2>
+    <p>Quality food products for all. We look at the three factors that differentiate food supplier companies and serve as indicators that they are reliable partners.</p>
+</section>
+
+<section id="gallery">
+    <h2>Our Delicious Wholesale Food Products</h2>
+    <div class="gallery">
+        <img src="image1.jpg" alt="Product 1">
+        <img src="image2.jpg" alt="Product 2">
+        <img src="image3.jpg" alt="Product 3">
+    </div>
+</section>
+
+<section id="file-status">
+    <h2>Check Your File Status</h2>
+    <form id="status-form">
+        <input type="text" id="ref-number" placeholder="Enter Reference Number" required>
+        <button type="button" onclick="checkStatus()">Check Status</button>
+    </form>
+    <div id="status-result"></div>
+</section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+    <form>
+        <input type="text" placeholder="Name" required>
+        <input type="email" placeholder="Email" required>
+        <textarea placeholder="Message" rows="5" required></textarea>
+        <button type="submit">Send</button>
+    </form>
+    <p>Email: hr@ayanmmc.com</p>
+    <p>Address: FPMH+FFR, Masazir, Azerbaijan</p>
+    <p>Hours: 09:00 am – 05:00 pm</p>
+</section>
+
+<footer>
+    <p>Copyright © 2025 Ayan MMC "qizilquyu & beloçka" - All Rights Reserved.</p>
+</footer>
+
+<script>
+    // Example function for checking file status
+    function checkStatus() {
+        const ref = document.getElementById('ref-number').value.trim();
+        const result = document.getElementById('status-result');
+        
+        // Example status list (replace with real API or database)
+        const statusList = {
+            "ENK1001": "Approved",
+            "ENK1002": "Under Review",
+            "ENK1003": "Pending"
+        };
+
+        if(ref === "") {
+            result.textContent = "Please enter a reference number.";
+            result.style.color = "red";
+        } else if(statusList[ref]) {
+            result.textContent = "Status: " + statusList[ref];
+            result.style.color = "green";
+        } else {
+            result.textContent = "Reference number not found.";
+            result.style.color = "red";
+        }
+    }
+</script>
+
+</body>
+</html>
